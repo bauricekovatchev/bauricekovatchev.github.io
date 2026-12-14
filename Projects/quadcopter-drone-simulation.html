@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quadcopter Drone Simulation | Projects | Baurice Kovatchev</title>
+  <meta name="description" content="For the final project in our Control Systems Engineering course, my partner and I developed a quadcopter drone controller from scratch. We first derived a mathematical model of the" />
+  <link href="../style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body class="project-page">
+
+<header class="pp-header">
+  <a class="pp-back" href="../index.html#projects">&larr; Back to Projects</a>
+  <a class="pp-site" href="../index.html">Baurice Kovatchev</a>
+</header>
+
+<main class="pp-main">
+  <section class="pp-hero">
+    <p class="pp-cat">Coursework</p>
+    <div class="pp-title-row">
+      <div class="pp-title-text">
+        <h1 class="pp-title">Quadcopter Drone Simulation</h1>
+      </div>
+    </div>
+    <p class="muted pp-meta">Control Systems Engineering · Final project</p>
+    <p>For the final project in our Control Systems Engineering course, my partner and I developed a quadcopter drone controller from scratch. We first derived a mathematical model of the quadcopter dynamics using Newton-Euler equations, capturing the translational and rotational motion of the drone. We then linearized the system about a hover point and designed a cascade of PID controllers for position control.</p>
+    <p>We implemented a motor mixing scheme to map the desired total thrust and body torques into individual rotor commands, and tuned the PID gains for stable hover, fast transient response, and minimal overshoot in response to reference inputs and a wind simulation. We implemented and tested the drone in MATLAB/Simulink, including a three-dimensional waypoint navigation scenario with realistic dynamics and disturbances such as gravity and air resistance.</p>
+  </section>
+
+  <section class="pp-block">
+    <h2>Controller design and stability</h2>
+    <ul>
+      <li>The control loop uses multiple PID controllers that regulate each propeller's thrust to reach a desired position.</li>
+      <li>Nonlinearities in roll/pitch angles and propeller voltage saturation affect stability, but the system can be linearized about a stable hover.</li>
+    </ul>
+    <div class="pp-figs cols-1">
+      <figure class="pp-fig"><a href="images/quadcopter-drone-simulation/control-loop.png" target="_blank" rel="noopener"><img src="images/quadcopter-drone-simulation/control-loop.png" alt="Top-level loop: controller, propellers and drone." width="1050" height="306"></a><figcaption>Top-level loop: controller, propellers and drone.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Tracking and integrator windup</h2>
+    <ul>
+      <li>Case 1: propellers that are too weak cannot recover from a slight disturbance such as one caused by windup.</li>
+      <li>Case 2: adequately specified propellers, still with windup. Once the integral term reaches a threshold, the altitude rises asymptotically.</li>
+      <li>We implemented an anti-windup feedback loop that limits the integrator output when the actuator saturates, preventing error accumulation.</li>
+    </ul>
+    <div class="pp-figs cols-2">
+      <figure class="pp-fig"><a href="images/quadcopter-drone-simulation/windup-case1.jpg" target="_blank" rel="noopener"><img src="images/quadcopter-drone-simulation/windup-case1.jpg" alt="Case 1: underpowered propellers." width="840" height="630" loading="lazy"></a><figcaption>Case 1: underpowered propellers.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/quadcopter-drone-simulation/windup-case2.jpg" target="_blank" rel="noopener"><img src="images/quadcopter-drone-simulation/windup-case2.jpg" alt="Case 2: integrator windup." width="840" height="630" loading="lazy"></a><figcaption>Case 2: integrator windup.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Anti-windup and tuning</h2>
+    <ul>
+      <li>The poor-tracking plot shows a stable response but with remaining windup error.</li>
+      <li>After tuning, the system is responsive with low steady-state error; the error at the extrema of the reference wave was within the project requirements.</li>
+    </ul>
+    <div class="pp-figs cols-3">
+      <figure class="pp-fig"><a href="images/quadcopter-drone-simulation/anti-windup-loop.png" target="_blank" rel="noopener"><img src="images/quadcopter-drone-simulation/anti-windup-loop.png" alt="Anti-windup feedback loop." width="1056" height="589" loading="lazy"></a><figcaption>Anti-windup feedback loop.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/quadcopter-drone-simulation/poor-tracking.jpg" target="_blank" rel="noopener"><img src="images/quadcopter-drone-simulation/poor-tracking.jpg" alt="Poor tracking." width="840" height="630" loading="lazy"></a><figcaption>Poor tracking.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/quadcopter-drone-simulation/high-fidelity-tracking.jpg" target="_blank" rel="noopener"><img src="images/quadcopter-drone-simulation/high-fidelity-tracking.jpg" alt="High-fidelity tracking after tuning." width="840" height="630" loading="lazy"></a><figcaption>High-fidelity tracking after tuning.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Simulink block diagram</h2>
+    <div class="pp-figs cols-2">
+      <figure class="pp-fig"><a href="images/quadcopter-drone-simulation/simulink-top-level.png" target="_blank" rel="noopener"><img src="images/quadcopter-drone-simulation/simulink-top-level.png" alt="Highest level: position reference input to drone position output." width="1241" height="789" loading="lazy"></a><figcaption>Highest level: position reference input to drone position output.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/quadcopter-drone-simulation/simulink-controller.png" target="_blank" rel="noopener"><img src="images/quadcopter-drone-simulation/simulink-controller.png" alt="Controller: references to voltages." width="958" height="670" loading="lazy"></a><figcaption>Controller: references to voltages.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/quadcopter-drone-simulation/simulink-roll-controller.png" target="_blank" rel="noopener"><img src="images/quadcopter-drone-simulation/simulink-roll-controller.png" alt="Roll controller: reference to ΔVoltage." width="1479" height="420" loading="lazy"></a><figcaption>Roll controller: reference to ΔVoltage.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/quadcopter-drone-simulation/simulink-roll-angle.png" target="_blank" rel="noopener"><img src="images/quadcopter-drone-simulation/simulink-roll-angle.png" alt="Roll angle controller: error to reference." width="1460" height="569" loading="lazy"></a><figcaption>Roll angle controller: error to reference.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>3D waypoint simulation</h2>
+    <p>Watch the simulation: <a href="https://www.youtube.com/watch?v=MtzlHR9d-20" target="_blank" rel="noopener">youtube.com/watch?v=MtzlHR9d-20</a></p>
+    <div class="pp-figs cols-1 narrow">
+      <figure class="pp-fig"><a href="images/quadcopter-drone-simulation/waypoint-3d.png" target="_blank" rel="noopener"><img src="images/quadcopter-drone-simulation/waypoint-3d.png" alt="Drone following waypoints in 3D." width="654" height="632" loading="lazy"></a><figcaption>Drone following waypoints in 3D.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="pp-pager">
+    <a class="pp-prev" href="ml-sailing-navigation.html">&larr; Reinforcement Learning Sail Routing</a>
+    <a class="pp-all" href="../index.html#projects">All Projects</a>
+    <a class="pp-next" href="vibration-isolation-system.html">Vibration Isolation System &rarr;</a>
+  </div>
+</main>
+
+</body>
+</html>

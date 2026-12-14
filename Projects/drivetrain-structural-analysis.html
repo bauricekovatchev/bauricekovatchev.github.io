@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Drivetrain Structural Analysis | Projects | Baurice Kovatchev</title>
+  <meta name="description" content="I am manufacturing the pillow blocks, eccentric bearing disks, rear sprocket, and sprocket adapter in house from aluminum 7075, so these parts are limited by its ultimate strength." />
+  <link href="../style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body class="project-page">
+
+<header class="pp-header">
+  <a class="pp-back" href="../index.html#projects">&larr; Back to Projects</a>
+  <a class="pp-site" href="../index.html">Baurice Kovatchev</a>
+</header>
+
+<main class="pp-main">
+  <section class="pp-hero">
+    <p class="pp-cat">Formula SAE</p>
+    <div class="pp-title-row">
+      <div class="pp-title-text">
+        <h1 class="pp-title">Drivetrain Structural Analysis</h1>
+      </div>
+    </div>
+    <p class="muted pp-meta">Brown Formula SAE · Drivetrain · SolidWorks + ANSYS</p>
+    <p>I am manufacturing the pillow blocks, eccentric bearing disks, rear sprocket, and sprocket adapter in house from aluminum 7075, so these parts are limited by its ultimate strength. I calculated the maximum force vector on the drivetrain components from the engine torque curve and the engine's internal gear ratios, and I am working with the engine lead on a clutch-drop load case that would exceed the peak torque load on the drivetrain.</p>
+  </section>
+
+  <section class="pp-block">
+    <h2>Drivetrain overview</h2>
+    <div class="pp-figs cols-1">
+      <figure class="pp-fig"><a href="images/drivetrain-structural-analysis/drivetrain-exploded.png" target="_blank" rel="noopener"><img src="images/drivetrain-structural-analysis/drivetrain-exploded.png" alt="Drivetrain components: spindles, engine and rear sprockets, sprocket adapter, pillow blocks and eccentric disks." width="1600" height="622"></a><figcaption>Drivetrain components: spindles, engine and rear sprockets, sprocket adapter, pillow blocks and eccentric disks.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Left pillow block</h2>
+    <ul>
+      <li>Factor of safety chosen for a safety-critical, replaceable part, limited by 7075 ultimate strength.</li>
+      <li>Even stress distribution over the supporting beams.</li>
+      <li>Good margin of safety (+0.12), with weight reduced from last season.</li>
+    </ul>
+    <div class="pp-figs cols-1 narrow">
+      <figure class="pp-fig"><a href="images/drivetrain-structural-analysis/pillow-block-fea.png" target="_blank" rel="noopener"><img src="images/drivetrain-structural-analysis/pillow-block-fea.png" alt="Equivalent (von Mises) stress in the left pillow block." width="837" height="426" loading="lazy"></a><figcaption>Equivalent (von Mises) stress in the left pillow block.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/drivetrain-structural-analysis/pillow-block-table.png" target="_blank" rel="noopener"><img src="images/drivetrain-structural-analysis/pillow-block-table.png" alt="Peak torque chain tension load case: margins of 0.56 (yield) and 0.12 (ultimate)." width="1384" height="136" loading="lazy"></a><figcaption>Peak torque chain tension load case: margins of 0.56 (yield) and 0.12 (ultimate).</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Rear sprocket and adapter</h2>
+    <ul>
+      <li>Factor of safety chosen for a safety-critical, replaceable part, limited by 7075 ultimate strength.</li>
+      <li>Even stress distribution over the teeth engaged with the chain and the connections between sprocket and adapter.</li>
+      <li>Positive margin of safety (+0.004) with weight minimized.</li>
+    </ul>
+    <div class="pp-figs cols-1 narrow">
+      <figure class="pp-fig"><a href="images/drivetrain-structural-analysis/sprocket-fea.png" target="_blank" rel="noopener"><img src="images/drivetrain-structural-analysis/sprocket-fea.png" alt="Equivalent stress in the rear sprocket and adapter." width="1040" height="760" loading="lazy"></a><figcaption>Equivalent stress in the rear sprocket and adapter.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/drivetrain-structural-analysis/sprocket-table.png" target="_blank" rel="noopener"><img src="images/drivetrain-structural-analysis/sprocket-table.png" alt="Peak torque chain tension load case: margins of 0.39 (yield) and 0.004 (ultimate)." width="1383" height="137" loading="lazy"></a><figcaption>Peak torque chain tension load case: margins of 0.39 (yield) and 0.004 (ultimate).</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="pp-pager">
+    <a class="pp-prev" href="final-drive-ratio-optimization.html">&larr; Final Drive Ratio Optimization</a>
+    <a class="pp-all" href="../index.html#projects">All Projects</a>
+    <a class="pp-next" href="eccentric-bearing-disks.html">Eccentric Bearing Disks &rarr;</a>
+  </div>
+</main>
+
+</body>
+</html>

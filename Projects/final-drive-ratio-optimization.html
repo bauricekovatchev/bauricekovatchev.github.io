@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Final Drive Ratio Optimization | Projects | Baurice Kovatchev</title>
+  <meta name="description" content="I wrote MATLAB scripts that sweep vehicle parameters such as engine power, wheel slip torque, mass distribution, sprocket size, and shift time, with the goal of optimizing the fina" />
+  <link href="../style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body class="project-page">
+
+<header class="pp-header">
+  <a class="pp-back" href="../index.html#projects">&larr; Back to Projects</a>
+  <a class="pp-site" href="../index.html">Baurice Kovatchev</a>
+</header>
+
+<main class="pp-main">
+  <section class="pp-hero">
+    <p class="pp-cat">Formula SAE</p>
+    <div class="pp-title-row">
+      <div class="pp-title-text">
+        <h1 class="pp-title">Final Drive Ratio Optimization</h1>
+      </div>
+    </div>
+    <p class="muted pp-meta">Brown Formula SAE · Drivetrain</p>
+    <p>I wrote MATLAB scripts that sweep vehicle parameters such as engine power, wheel slip torque, mass distribution, sprocket size, and shift time, with the goal of optimizing the final drive ratio for a given vehicle and driver mass.</p>
+  </section>
+
+  <section class="pp-block">
+    <h2>Baseline acceleration event simulation</h2>
+    <ul>
+      <li>Ran a gear shift timing optimization using the estimated competition car and driver mass.</li>
+      <li>The optimal shift strategy starts in second gear and finishes the event in fifth gear.</li>
+    </ul>
+    <div class="pp-figs cols-2" style="grid-template-columns:1.900fr 1.000fr">
+      <figure class="pp-fig"><a href="images/final-drive-ratio-optimization/baseline-acceleration.jpg" target="_blank" rel="noopener"><img src="images/final-drive-ratio-optimization/baseline-acceleration.jpg" alt="Baseline 75 m acceleration run: speed, distance and engine RPM." width="1400" height="737"></a><figcaption>Baseline 75 m acceleration run: speed, distance and engine RPM.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/final-drive-ratio-optimization/rear-sprocket.png" target="_blank" rel="noopener"><img src="images/final-drive-ratio-optimization/rear-sprocket.png" alt="Rear sprocket." width="1189" height="1188" loading="lazy"></a><figcaption>Rear sprocket.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Acceleration run mass sweep</h2>
+    <ul>
+      <li>Swept vehicle (driver) mass with different rear sprocket sizes.</li>
+      <li>A heavier vehicle benefits from shorter gearing (a larger rear sprocket), and vice versa.</li>
+      <li>Changes in vehicle mass make a non-negligible difference in 75 m acceleration event time.</li>
+    </ul>
+    <div class="pp-figs cols-1 narrow">
+      <figure class="pp-fig"><a href="images/final-drive-ratio-optimization/mass-sweep.jpg" target="_blank" rel="noopener"><img src="images/final-drive-ratio-optimization/mass-sweep.jpg" alt="Optimal rear sprocket and acceleration time vs. vehicle mass." width="1215" height="750" loading="lazy"></a><figcaption>Optimal rear sprocket and acceleration time vs. vehicle mass.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Brown FSAE</h2>
+    <p>I joined Brown's Formula SAE team in early 2024, machining parts for different subsystems. Sophomore year, I started designing my own parts for the suspension and pedal box, and as a junior I became the Lead Responsible Engineer for the drivetrain subsystem. My drivetrain design work involves running dynamic simulations and structural analyses on components.</p>
+    <p>For pure acceleration simulations that do not require differential tuning, I write MATLAB scripts to compare vehicle parameter configurations. For simulations with turns, I use lap sim software, where I can also tune the rear differential. For structural analysis, I perform force calculations for every component in the subsystem, then import my CAD models into ANSYS for static load case analysis.</p>
+    <div class="pp-figs cols-3">
+      <figure class="pp-fig"><a href="images/final-drive-ratio-optimization/team-michigan-2025.jpg" target="_blank" rel="noopener"><img src="images/final-drive-ratio-optimization/team-michigan-2025.jpg" alt="The team at competition in Michigan, May 2025." width="1351" height="989" loading="lazy"></a><figcaption>The team at competition in Michigan, May 2025.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/final-drive-ratio-optimization/car.jpg" target="_blank" rel="noopener"><img src="images/final-drive-ratio-optimization/car.jpg" alt="The car." width="1400" height="934" loading="lazy"></a><figcaption>The car.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/final-drive-ratio-optimization/design-review.jpg" target="_blank" rel="noopener"><img src="images/final-drive-ratio-optimization/design-review.jpg" alt="Drivetrain critical design review." width="1330" height="903" loading="lazy"></a><figcaption>Drivetrain critical design review.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="pp-pager">
+    <a class="pp-prev" href="measurement-user-interface.html">&larr; Measurement User Interface</a>
+    <a class="pp-all" href="../index.html#projects">All Projects</a>
+    <a class="pp-next" href="drivetrain-structural-analysis.html">Drivetrain Structural Analysis &rarr;</a>
+  </div>
+</main>
+
+</body>
+</html>

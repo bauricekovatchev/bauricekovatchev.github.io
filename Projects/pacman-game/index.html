@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pac-Man | Projects | Baurice Kovatchev</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Raleway:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #0f1114, #0f1216);
+      color: #e6e9ee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      background: #0d0f12;
+      border-bottom: 1px solid #1a1d21;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .project-title {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #4fb0ff;
+      letter-spacing: 0.5px;
+    }
+
+    a.back-link {
+      text-decoration: none;
+      color: #9aa0a6;
+      font-weight: 700;
+      border: 1px solid #1f2326;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: #14171b;
+      transition: 0.2s ease;
+    }
+    a.back-link:hover { background: #1b1f24; color: #bfe7ff; }
+
+    main {
+      width: 100%;
+      max-width: 1000px;
+      padding: 28px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    p.blurb {
+      max-width: 700px;
+      text-align: center;
+      color: #c7cbd0;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .hud {
+      width: 100%;
+      max-width: 552px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #0f1316;
+      border: 1px solid #1e2226;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+    }
+
+    .hud .stat { color: #bfe7ff; }
+    .hud .stat span { color: #ffe066; margin-left: 6px; }
+    #statusMsg { color: #7fe0a7; font-size: 0.95rem; min-height: 1.2em; }
+
+    .board-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 552px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #1e2226;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      background: #000;
+    }
+
+    canvas#gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(5,6,8,0.85);
+      text-align: center;
+      padding: 20px;
+    }
+    .overlay.visible { display: flex; }
+    .overlay h2 { margin: 0; color: #ff6b6b; font-size: 1.8rem; }
+    .overlay p { margin: 0; color: #c7cbd0; }
+
+    .controls-row {
+      width: 100%;
+      max-width: 552px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button.ctrl-btn {
+      background: #101318;
+      color: #cfefff;
+      border: 1px solid #1f2326;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s ease;
+    }
+    button.ctrl-btn:hover { background: #1b1f24; transform: translateY(-1px); }
+
+    .instructions {
+      max-width: 552px;
+      color: #9aa0a6;
+      font-size: 0.85rem;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(3, 52px);
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .dpad button {
+      background: #101318;
+      border: 1px solid #1f2326;
+      color: #bfe7ff;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .dpad button:active { background: #1b2530; }
+    .dpad .up { grid-column: 2; grid-row: 1; }
+    .dpad .left { grid-column: 1; grid-row: 2; }
+    .dpad .right { grid-column: 3; grid-row: 2; }
+    .dpad .down { grid-column: 2; grid-row: 3; }
+
+    @media (min-width: 640px) {
+      .dpad { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="project-title">Pac-Man</div>
+    <a href="../../index.html#projects" class="back-link">← Back to Projects</a>
+  </header>
+
+  <main>
+    <p class="blurb">
+      A playable browser recreation of my original Java/JavaFX Pac-Man game built for
+      Brown's CSCI 0150. Same maze layout, ghost starting positions, scatter/chase
+      targeting, and scoring as the desktop version — rebuilt in JavaScript and HTML5
+      canvas so it runs right here.
+    </p>
+
+    <div class="hud">
+      <div class="stat">Score<span id="scoreValue">0</span></div>
+      <div id="statusMsg"></div>
+      <div class="stat">Lives<span id="livesValue">3</span></div>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="gameCanvas"></canvas>
+      <div class="overlay" id="overlay">
+        <h2 id="overlayTitle">Game Over</h2>
+        <p id="overlayText">Final score: 0</p>
+        <button class="ctrl-btn" id="restartBtnOverlay">Play Again</button>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <button class="ctrl-btn" id="pauseBtn">Pause</button>
+      <button class="ctrl-btn" id="restartBtn">Restart</button>
+    </div>
+
+    <div class="dpad" aria-hidden="false">
+      <button class="up" data-dir="UP">▲</button>
+      <button class="left" data-dir="LEFT">◀</button>
+      <button class="right" data-dir="RIGHT">▶</button>
+      <button class="down" data-dir="DOWN">▼</button>
+    </div>
+
+    <p class="instructions">
+      Arrow keys or WASD to move · P to pause · Eat all the dots to clear the board
+      (it resets and speeds up) · Grab the big flashing pellets to turn the ghosts
+      blue and hunt them for bonus points.
+    </p>
+  </main>
+
+  <script src="game.js"></script>
+  <script>
+    document.getElementById("restartBtnOverlay").addEventListener("click", () => {
+      document.getElementById("restartBtn").click();
+    });
+  </script>
+</body>
+</html>

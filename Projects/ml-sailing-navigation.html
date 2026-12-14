@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reinforcement Learning Sail Routing | Projects | Baurice Kovatchev</title>
+  <meta name="description" content="For my ENGN 2520 machine learning final project, my team of four built “Sail Mary,” a deep reinforcement learning agent that routes a sailboat along the Route du Rhum, a transatlan" />
+  <link href="../style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body class="project-page">
+
+<header class="pp-header">
+  <a class="pp-back" href="../index.html#projects">&larr; Back to Projects</a>
+  <a class="pp-site" href="../index.html">Baurice Kovatchev</a>
+</header>
+
+<main class="pp-main">
+  <section class="pp-hero">
+    <p class="pp-cat">Coursework</p>
+    <div class="pp-title-row">
+      <div class="pp-title-text">
+        <h1 class="pp-title">Reinforcement Learning Sail Routing</h1>
+        <p class="pp-subtitle">Route du Rhum Autonomous Captain: machine learning sailing navigation across the Atlantic</p>
+      </div>
+      <a class="button resume pp-download" href="../ENGN_2520_Final_Project_Writeup.pdf" download>
+        <img src="../Icons/resume_icon.png" alt="">
+        <span>Download Write-up PDF</span>
+      </a>
+    </div>
+    <p class="muted pp-meta">ENGN 2520 · Final Project · Brown University</p>
+    <p>For my ENGN 2520 machine learning final project, my team of four built “Sail Mary,” a deep reinforcement learning agent that routes a sailboat along the Route du Rhum, a transatlantic race from Saint-Malo, France to Guadeloupe, minimizing passage time through spatially varying wind.</p>
+    <p>Every 3-hour step, the agent picks one of 24 headings spaced 15° apart. Our custom sailing environment samples real Copernicus Marine wind fields and converts true wind speed and angle into boat speed using an IMOCA 60 polar. The reward is based on progress in great-circle distance to Guadeloupe, with a constant time penalty and a bonus for finishing.</p>
+    <p>The policy is a Deep Q-Network with two 256-neuron hidden layers, trained with experience replay, a target network, and epsilon-greedy exploration on November wind data from five different years, with 2022 held out for testing. In the held-out 2022 winds, Sail Mary reached Guadeloupe in 13 days 15 hours versus 24 days for the direct route. This project taught me how reward design and varied training data shape the strategy an agent learns.</p>
+  </section>
+
+  <section class="pp-block">
+    <h2>The routing problem</h2>
+    <p>A sailboat cannot make progress within about 30–40° of the true wind, so upwind sailing requires tacking, and each tack costs speed. What matters is velocity made good (VMG), the part of boat speed pointed at the destination, so the fastest heading is not always the most direct one. In November, the Azores High is a large region of weak winds in the middle of the course. Going through it is geometrically shorter but much slower, so good routes usually go around it.</p>
+    <div class="pp-figs cols-1 narrow">
+      <figure class="pp-fig"><a href="images/ml-sailing-navigation/atlantic-wind-systems.jpg" target="_blank" rel="noopener"><img src="images/ml-sailing-navigation/atlantic-wind-systems.jpg" alt="Dominant wind systems on the route: the North Atlantic Low, the Azores High and the trade winds (A: start in France, B: Guadeloupe)." width="1400" height="944"></a><figcaption>Dominant wind systems on the route: the North Atlantic Low, the Azores High and the trade winds (A: start in France, B: Guadeloupe).</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Sailing environment</h2>
+    <ul>
+      <li>The agent picks one of 24 headings, spaced every 15° around the compass.</li>
+      <li>Wind comes from the Copernicus Marine Data Store over −80° to 10° longitude and 5° to 60° latitude. We trained on November data from 2019, 2020, 2021, 2023 and 2024 and held out 2022 for testing. Each episode starts from a random year and a random day in the first 20 days of November, so the agent can't memorize a single wind map.</li>
+      <li>Boat speed comes from interpolating an IMOCA 60 racing polar at the local true wind speed and angle, and the boat's position is advanced in 3-hour time steps.</li>
+      <li>Step reward: R = 15 (d<sub>before</sub> − d<sub>after</sub>) − 10, which rewards progress in great-circle distance and applies a constant time penalty. Reaching within 40 nautical miles of Guadeloupe earns a terminal reward of 50,000.</li>
+    </ul>
+  </section>
+
+  <section class="pp-block">
+    <h2>Deep Q-Network</h2>
+    <ul>
+      <li>30-dimensional state: normalized distance and bearing to the destination, a simplified radar vector for the edges of the weather domain, and a local 3×3 wind patch (0.375° × 0.375°, about 22.5 × 22.5 nautical miles) of eastward and northward wind.</li>
+      <li>Two fully connected hidden layers of 256 ReLU neurons and 24 outputs, one Q-value per heading.</li>
+      <li>Experience replay (20,000-transition buffer, mini-batches of 128), a target network updated every 10 episodes, discount γ = 0.99, Adam with learning rate 10<sup>−4</sup>, and epsilon-greedy exploration decaying from 1.0 to 0.05.</li>
+    </ul>
+  </section>
+
+  <section class="pp-block">
+    <h2>Results</h2>
+    <p>On the 2022 test weather, the direct orthodromic route covers 3,475 nautical miles and takes 24 days. Sail Mary sailed 4,723 nautical miles, 35% farther, but arrived in 13 days 15 hours, a 43% reduction in transit time. It routed around weak-wind zones and cut out unnecessary tacking. VMG optimization, tack minimization and avoiding weather systems all came out of the reinforcement learning without any programmed routing rules.</p>
+    <p>Limitations: the wind is static within each episode, and the plotted route is the best trajectory found during training, not a guaranteed global optimum. Future work would add evolving weather and safety constraints.</p>
+    <div class="pp-figs cols-1">
+      <figure class="pp-fig"><a href="images/ml-sailing-navigation/route-result.png" target="_blank" rel="noopener"><img src="images/ml-sailing-navigation/route-result.png" alt="Sail Mary&#x27;s route on November 2022 winds (solid black) compared with the shortest distance from Saint-Malo to Guadeloupe (dashed)." width="1600" height="920" loading="lazy"></a><figcaption>Sail Mary's route on November 2022 winds (solid black) compared with the shortest distance from Saint-Malo to Guadeloupe (dashed).</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="pp-pager">
+    <a class="pp-prev" href="semiconductor-devices-lab.html">&larr; Silicon Diode Fabrication</a>
+    <a class="pp-all" href="../index.html#projects">All Projects</a>
+    <a class="pp-next" href="quadcopter-drone-simulation.html">Quadcopter Drone Simulation &rarr;</a>
+  </div>
+</main>
+
+</body>
+</html>

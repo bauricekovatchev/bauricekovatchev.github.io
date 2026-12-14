@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Silicon Diode Fabrication | Projects | Baurice Kovatchev</title>
+  <meta name="description" content="For ENGN 1590: Semiconductor Devices, my team of four designed, fabricated, and electrically characterized junction-isolated p-n diodes on a 2-inch p-type silicon wafer. Our target" />
+  <link href="../style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body class="project-page">
+
+<header class="pp-header">
+  <a class="pp-back" href="../index.html#projects">&larr; Back to Projects</a>
+  <a class="pp-site" href="../index.html">Baurice Kovatchev</a>
+</header>
+
+<main class="pp-main">
+  <section class="pp-hero">
+    <p class="pp-cat">Coursework</p>
+    <div class="pp-title-row">
+      <div class="pp-title-text">
+        <h1 class="pp-title">Silicon Diode Fabrication</h1>
+        <p class="pp-subtitle">Semiconductor Devices Laboratory: fabrication and characterization of junction-isolated silicon diodes</p>
+      </div>
+      <a class="button resume pp-download" href="../ENGN_1590_Lab_Report.pdf" download>
+        <img src="../Icons/resume_icon.png" alt="">
+        <span>Download Report PDF</span>
+      </a>
+    </div>
+    <p class="muted pp-meta">ENGN 1590 · Semiconductor Devices · Brown University</p>
+    <p>For ENGN 1590: Semiconductor Devices, my team of four designed, fabricated, and electrically characterized junction-isolated p-n diodes on a 2-inch p-type silicon wafer. Our targets were a current rectification ratio of at least 10³ at ±1.2 V and a forward-bias current of at least 0.75 mA at 1.2 V. 40 of the 42 diodes we tested (95.2%) met both, at $0.0299 per working diode.</p>
+    <p>We drew the mask layout in KLayout with four square diode sizes (100 to 500 µm) and an ohmic-contact test structure, then fabricated the wafer in Brown’s Engineering Research Center cleanroom using maskless photolithography (MLA-150), HF oxide etch, n-type spin-on doping with a furnace drive-in, a second aligned lithography step, and aluminum evaporation.</p>
+    <p>We verified the oxide etch with a Dektak profilometer, inspected the devices under a microscope, and measured I-V characteristics with an HP 4145B parameter analyzer. Beyond the specifications, we analyzed current-area scaling, reverse breakdown, failed ohmic contacts, an unintended Schottky junction, and fabrication cost. This project showed me how non-ideal electrical results trace back to specific process steps.</p>
+  </section>
+
+  <section class="pp-block">
+    <h2>Mask design</h2>
+    <p>We drew the masks in KLayout with three layers: substrate, diffusion (oxide openings for the n-type dopant) and contact (top metal). The layout had square diodes of 100, 200, 350 and 500 µm plus a double-contact test structure for measuring contact resistance. It was arrayed across the wafer with a 3 mm edge exclusion and global alignment crosses so every tool could register to the same coordinates. We rounded the square corners to limit electric field crowding.</p>
+    <div class="pp-figs cols-2">
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/klayout-wafer.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/klayout-wafer.png" alt="Full 2-inch wafer layout." width="693" height="691"></a><figcaption>Full 2-inch wafer layout.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/klayout-test-structure.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/klayout-test-structure.png" alt="Double-contact test structure." width="588" height="576" loading="lazy"></a><figcaption>Double-contact test structure.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Fabrication</h2>
+    <p>We confirmed the oxide etch with a Dektak profilometer and inspected the finished devices under an optical microscope before probing.</p>
+    <ul>
+      <li>Lithography 1: spin-coat and bake photoresist, expose the diode layer on the MLA-150 maskless aligner, develop.</li>
+      <li>Oxide etch: hard-bake, remove exposed SiO<sub>2</sub> with a hydrofluoric acid (HF) wet etch, strip the resist.</li>
+      <li>Doping and drive-in: spin on an n-type dopant, then anneal in a high-temperature furnace to form the p-n junctions.</li>
+      <li>Strip and clean: remove residual dopant and oxide in HF, then standard wafer cleaning.</li>
+      <li>Lithography 2 and metallization: align to the crosses, expose the contact layer, evaporate aluminum, and lift off.</li>
+    </ul>
+    <div class="pp-figs cols-2">
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/dektak-profile.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/dektak-profile.png" alt="Dektak surface profile across the etched step." width="1600" height="960" loading="lazy"></a><figcaption>Dektak surface profile across the etched step.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/microscope-diodes.jpg" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/microscope-diodes.jpg" alt="Finished diodes under the microscope." width="1400" height="996" loading="lazy"></a><figcaption>Finished diodes under the microscope.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Electrical testing and yield</h2>
+    <p>We made an ohmic back contact by pressing the scraped wafer into molten indium and probed the devices with an HP 4145B semiconductor parameter analyzer. To get a representative sample, we cleaved the wafer into quadrants and tested all four diode sizes in each. 40 of 42 diodes met both specifications. The two failures had visible physical defects, so 95.2% is a conservative lower bound.</p>
+    <div class="pp-figs cols-1 narrow">
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/iv-500um.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/iv-500um.png" alt="I-V characteristic of a 500 × 500 µm diode." width="1600" height="1000" loading="lazy"></a><figcaption>I-V characteristic of a 500 × 500 µm diode.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Area scaling</h2>
+    <p>The saturation current, and therefore the forward current, should scale with junction area. The three larger sizes followed a linear trend, but the 100 µm diodes had the highest average forward current (about 2.7 mA). Lateral dopant diffusion only reaches a few microns, far less than the 150 µm spacing between diodes, so we attributed this to the small devices' high perimeter-to-area ratio: edge leakage, etch damage and current crowding at corners, plus probe damage on the small pads.</p>
+    <div class="pp-figs cols-2">
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/forward-current-vs-area.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/forward-current-vs-area.png" alt="Average forward current vs. junction area (1.25 V)." width="1600" height="1000" loading="lazy"></a><figcaption>Average forward current vs. junction area (1.25 V).</figcaption></figure>
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/rectification-vs-area.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/rectification-vs-area.png" alt="Average rectification ratio vs. junction area (±1.25 V)." width="1600" height="1000" loading="lazy"></a><figcaption>Average rectification ratio vs. junction area (±1.25 V).</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Unexpected behavior</h2>
+    <ul>
+      <li><strong>Failed ohmic contacts:</strong> probing two contacts on the same n-region gave only the ~10<sup>−7</sup> A noise floor. A continuity check ruled out the probes, which points to a bad metal-semiconductor interface (residual oxide or insufficient contact anneal).</li>
+      <li><strong>Accidental Schottky diode:</strong> probing the bare p-Si between diodes produced a diode-like curve about an order of magnitude lower in current, from a metal-semiconductor junction between the indium back contact and the p-Si.</li>
+      <li><strong>Reverse breakdown:</strong> a coarse sweep to −60 V followed by a high-resolution sweep placed breakdown between about 46.6 and 47.1 V, varying with junction area.</li>
+      <li><strong>Photoelectric effect:</strong> light barely changed the forward current; in reverse bias the current rose slightly and became noisier, but the power was far too small for energy harvesting.</li>
+    </ul>
+    <div class="pp-figs cols-2">
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/ohmic-verification.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/ohmic-verification.png" alt="Ohmic contact continuity check." width="1600" height="1000" loading="lazy"></a><figcaption>Ohmic contact continuity check.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/ohmic-failure.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/ohmic-failure.png" alt="Failed contact-to-contact measurement." width="1600" height="1000" loading="lazy"></a><figcaption>Failed contact-to-contact measurement.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/schottky.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/schottky.png" alt="Unintended Schottky junction I-V." width="1600" height="1000" loading="lazy"></a><figcaption>Unintended Schottky junction I-V.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/breakdown-500um.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/breakdown-500um.png" alt="Reverse breakdown of a 500 µm diode." width="703" height="547" loading="lazy"></a><figcaption>Reverse breakdown of a 500 µm diode.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/breakdown-vs-area.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/breakdown-vs-area.png" alt="Breakdown voltage vs. junction area." width="700" height="547" loading="lazy"></a><figcaption>Breakdown voltage vs. junction area.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/photoelectric-iv.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/photoelectric-iv.png" alt="I-V with lights on and off." width="1600" height="1000" loading="lazy"></a><figcaption>I-V with lights on and off.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Cost analysis</h2>
+    <p>One wafer holds 12,810 diodes and took about 605 minutes of processing at a total cost of $365: 45.8% materials and chemicals, 45.8% fabrication and equipment, and 8.3% expert consultation. At 95.2% yield that works out to $0.0299 per working diode.</p>
+    <div class="pp-figs cols-1 narrow">
+      <figure class="pp-fig"><a href="images/semiconductor-devices-lab/cost-breakdown.png" target="_blank" rel="noopener"><img src="images/semiconductor-devices-lab/cost-breakdown.png" alt="Manufacturing cost breakdown." width="412" height="255" loading="lazy"></a><figcaption>Manufacturing cost breakdown.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="pp-pager">
+    <a class="pp-prev" href="photovoltaics-lab.html">&larr; Photovoltaic Cell Characterization</a>
+    <a class="pp-all" href="../index.html#projects">All Projects</a>
+    <a class="pp-next" href="ml-sailing-navigation.html">Reinforcement Learning Sail Routing &rarr;</a>
+  </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Photovoltaic Cell Characterization | Projects | Baurice Kovatchev</title>
+  <meta name="description" content="For the final laboratory project in my Photovoltaics Engineering course (ENGN 1931A), my two lab partners and I ran three experiments to characterize photovoltaic cells and present" />
+  <link href="../style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body class="project-page">
+
+<header class="pp-header">
+  <a class="pp-back" href="../index.html#projects">&larr; Back to Projects</a>
+  <a class="pp-site" href="../index.html">Baurice Kovatchev</a>
+</header>
+
+<main class="pp-main">
+  <section class="pp-hero">
+    <p class="pp-cat">Coursework</p>
+    <div class="pp-title-row">
+      <div class="pp-title-text">
+        <h1 class="pp-title">Photovoltaic Cell Characterization</h1>
+        <p class="pp-subtitle">Photovoltaics Engineering final lab project: quantum efficiency, cell arrays and angle of incidence</p>
+      </div>
+      <a class="button resume pp-download" href="../ENGN_1931A_Lab_Presentation.pdf" download>
+        <img src="../Icons/resume_icon.png" alt="">
+        <span>Download Presentation PDF</span>
+      </a>
+    </div>
+    <p class="muted pp-meta">ENGN 1931A · Photovoltaics Engineering · Brown University</p>
+    <p>For the final laboratory project in my Photovoltaics Engineering course (ENGN 1931A), my two lab partners and I ran three experiments to characterize photovoltaic cells and presented our results to the class.</p>
+    <p>We first measured a cell’s external quantum efficiency (EQE) from 280 to 1100 nm to see which photons contribute to current. We then recorded dark and illuminated I-V curves with a Keithley measurement setup for a single cell and for series, parallel, and series-parallel arrays, comparing open-circuit voltage, short-circuit current, maximum power point, fill factor, and efficiency.</p>
+    <p>Finally, we measured cell output at incidence angles from 0° to 80° and compared it to a model combining the cosine projection of the cell area with angle-dependent reflectance of s- and p-polarized light, including the effect of a Si<sub>3</sub>N<sub>4</sub> coating. We used the results to estimate how much energy a sun-tracking panel gains over a fixed one, connecting cell-level physics to system-level design choices.</p>
+  </section>
+
+  <section class="pp-block">
+    <h2>Experiment 1: Which photons contribute to current?</h2>
+    <p>External quantum efficiency (EQE) counts the electrons a cell delivers to the circuit per photon incident on it at a given wavelength. We swept the wavelength from 280 to 1100 nm.</p>
+    <ul>
+      <li>EQE peaked at 28.8% at 600 nm, roughly aligning with the peak incident power of the solar spectrum.</li>
+      <li>Under broadband light, the photon flux at each wavelength weights its contribution to the short-circuit current, so most of the useful energy comes from near the spectral peak, with some lost below 450 nm and above 900 nm.</li>
+    </ul>
+    <div class="pp-figs cols-1">
+      <figure class="pp-fig"><a href="images/photovoltaics-lab/eqe.png" target="_blank" rel="noopener"><img src="images/photovoltaics-lab/eqe.png" alt="Measured EQE vs. wavelength (left) next to the AM1.5 / AM0 solar spectrum (right, from PVEducation)." width="1420" height="430"></a><figcaption>Measured EQE vs. wavelength (left) next to the AM1.5 / AM0 solar spectrum (right, from PVEducation).</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Experiment 2: Cells in series and parallel</h2>
+    <p>Using a Keithley setup and cells of 10.23 cm² each, we measured dark and illuminated I-V curves for a single cell, two and four cells in series, four cells in parallel, and two series pairs wired in parallel (2S2P).</p>
+    <div class="pp-figs cols-1">
+      <figure class="pp-fig"><a href="images/photovoltaics-lab/series-parallel-setup.png" target="_blank" rel="noopener"><img src="images/photovoltaics-lab/series-parallel-setup.png" alt="Wiring configurations tested (configuration 3, crossed out, was not used)." width="1490" height="770" loading="lazy"></a><figcaption>Wiring configurations tested (configuration 3, crossed out, was not used).</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Series vs. parallel results</h2>
+    <ul>
+      <li>In series, V<sub>OC</sub> and V<sub>MPP</sub> grow in proportion to the number of cells, while I<sub>SC</sub> and I<sub>MPP</sub> stay almost constant, dropping slightly as cells are added.</li>
+      <li>In parallel, the current grows with the number of cells and the efficiency does not change, so more cells can be added in parallel without efficiency losses.</li>
+      <li>Power delivery decreases with more cells in series because the current is choked by the worst-performing cell and the added series resistance. A shaded cell would limit the whole string; a bypass diode across each cell would let current go around it.</li>
+    </ul>
+    <div class="pp-figs cols-2">
+      <figure class="pp-fig"><a href="images/photovoltaics-lab/cells-in-series.png" target="_blank" rel="noopener"><img src="images/photovoltaics-lab/cells-in-series.png" alt="Voltages, currents, maximum power, fill factor and efficiency vs. number of cells in series." width="1210" height="855" loading="lazy"></a><figcaption>Voltages, currents, maximum power, fill factor and efficiency vs. number of cells in series.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/photovoltaics-lab/cells-in-parallel.png" target="_blank" rel="noopener"><img src="images/photovoltaics-lab/cells-in-parallel.png" alt="The same quantities vs. number of cells in parallel." width="1210" height="850" loading="lazy"></a><figcaption>The same quantities vs. number of cells in parallel.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/photovoltaics-lab/four-cell-configurations.png" target="_blank" rel="noopener"><img src="images/photovoltaics-lab/four-cell-configurations.png" alt="Comparison of the three four-cell configurations." width="1210" height="850" loading="lazy"></a><figcaption>Comparison of the three four-cell configurations.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/photovoltaics-lab/power-delivery.png" target="_blank" rel="noopener"><img src="images/photovoltaics-lab/power-delivery.png" alt="I-V and P-V curves: four in parallel (616 mW at 1.95 V), 2S2P (614 mW at 3.99 V) and four in series (584 mW at 7.98 V)." width="1460" height="580" loading="lazy"></a><figcaption>I-V and P-V curves: four in parallel (616 mW at 1.95 V), 2S2P (614 mW at 3.99 V) and four in series (584 mW at 7.98 V).</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Experiment 3: Angle of incidence</h2>
+    <p>The theoretical power is P = J · A · cos(θ) · (1 − R(θ)): the cosine term comes from less of the cell being exposed to the beam, and the reflectance R(θ) rises at steep angles. We worked through the Fresnel reflectance of s- and p-polarized light, Brewster's angle, and the effect of the Si<sub>3</sub>N<sub>4</sub> anti-reflective coating. Since our cell is coated, we predicted the cosine term would dominate until around 45°, with extra losses beyond that. We measured the cell at 0°, 30°, 45°, 60° and 80°.</p>
+    <ul>
+      <li>Open-circuit voltage (~2.4 V), voltage at MPP (~2 V) and fill factor (~0.75) stayed nearly constant, decreasing only slightly at steeper angles.</li>
+      <li>Short-circuit current, current at MPP and maximum power decreased almost exactly with the cosine of the angle between the cell and the ground.</li>
+      <li>The predicted extra reflectance loss at steep angles was not visible, possibly because the packaging refracts light closer to normal before it reaches the coating and substrate. We also set the angles by eye, which added uncertainty.</li>
+    </ul>
+    <div class="pp-figs cols-1">
+      <figure class="pp-fig"><a href="images/photovoltaics-lab/angle-setup.png" target="_blank" rel="noopener"><img src="images/photovoltaics-lab/angle-setup.png" alt="Cell angles tested." width="1520" height="380" loading="lazy"></a><figcaption>Cell angles tested.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/photovoltaics-lab/angle-variables.png" target="_blank" rel="noopener"><img src="images/photovoltaics-lab/angle-variables.png" alt="Short-circuit current, current at MPP and maximum power vs. angle, compared with a cosine." width="1520" height="330" loading="lazy"></a><figcaption>Short-circuit current, current at MPP and maximum power vs. angle, compared with a cosine.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/photovoltaics-lab/cell-efficiency-vs-angle.png" target="_blank" rel="noopener"><img src="images/photovoltaics-lab/cell-efficiency-vs-angle.png" alt="Measured cell efficiency vs. angle to ground, next to the cosine prediction." width="1400" height="870" loading="lazy"></a><figcaption>Measured cell efficiency vs. angle to ground, next to the cosine prediction.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>What this means for solar farms</h2>
+    <p>With a simplified model (full sun for 400 minutes a day at 1000 W/m², 20% efficient silicon, and the sun angle sweeping at a constant rate in line with the panel), a fixed panel collects 4.21 MJ = 1.17 kWh per square meter per day, while a panel that tracks the sun collects 4.8 MJ = 1.33 kWh. Tracking increases total output by 14%, about 58 kWh per square meter over a year.</p>
+    <div class="pp-figs cols-1 narrow">
+      <figure class="pp-fig"><a href="images/photovoltaics-lab/incident-power-day.png" target="_blank" rel="noopener"><img src="images/photovoltaics-lab/incident-power-day.png" alt="Incident power on a fixed panel over one day in the simplified model." width="880" height="590" loading="lazy"></a><figcaption>Incident power on a fixed panel over one day in the simplified model.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="pp-pager">
+    <span></span>
+    <a class="pp-all" href="../index.html#projects">All Projects</a>
+    <a class="pp-next" href="semiconductor-devices-lab.html">Silicon Diode Fabrication &rarr;</a>
+  </div>
+</main>
+
+</body>
+</html>

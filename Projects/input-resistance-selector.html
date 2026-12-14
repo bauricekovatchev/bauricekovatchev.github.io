@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Input Resistance Selector Circuit | Projects | Baurice Kovatchev</title>
+  <meta name="description" content="The first project I designed is a selectable input resistance circuit that controls the effective bias voltage across an MTJ array during noise measurements. By selecting different" />
+  <link href="../style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body class="project-page">
+
+<header class="pp-header">
+  <a class="pp-back" href="../index.html#projects">&larr; Back to Projects</a>
+  <a class="pp-site" href="../index.html">Baurice Kovatchev</a>
+</header>
+
+<main class="pp-main">
+  <section class="pp-hero">
+    <p class="pp-cat">Lab · Nanoscale Physics and Quantum Devices Lab</p>
+    <div class="pp-title-row">
+      <div class="pp-title-text">
+        <h1 class="pp-title">Input Resistance Selector Circuit</h1>
+      </div>
+    </div>
+    <p class="muted pp-meta">Nanoscale Physics and Quantum Devices Lab · Brown University</p>
+    <p>The first project I designed is a selectable input resistance circuit that controls the effective bias voltage across an MTJ array during noise measurements. By selecting different input resistances, we can tune the bias conditions the MTJs experience and explore how bias voltage affects their intrinsic noise.</p>
+    <p>Because even small amounts of added electrical noise can compromise the measurement, the circuit must introduce minimal noise of its own, so component selection, grounding, and shielding were essential. A main feature of the circuit is electrically isolating unused resistors that would otherwise overwhelm the intrinsic noise measurement. The circuit is one stage of a larger assembly: the upper stage connects to the MTJ array, and the lower stage interfaces with the DAQ and a battery-powered voltage source, with low-pass filters and amplifiers for signal conditioning.</p>
+  </section>
+
+  <section class="pp-block">
+    <h2>About the lab</h2>
+    <p>As an undergraduate research assistant in the Nanoscale Physics and Quantum Devices Lab at Brown University, I work on projects aimed at developing highly sensitive magnetic field detectors capable of measuring fields in the picotesla range with minimal noise. A key focus of the group is understanding and mitigating electrical noise in magnetic tunnel junction (MTJ) devices. My work centers on characterizing and reducing intrinsic noise in MTJ arrays: working closely with the team member who runs measurements in the Faraday cage, I help design, test, and analyze systems that sample intrinsic electrical noise by connecting the MTJ array to a DC voltage source and data acquisition system (DAQ), with no external magnetic field, and analyzing the resulting noise spectra in the frequency domain.</p>
+  </section>
+
+  <section class="pp-block">
+    <h2>Board</h2>
+    <div class="pp-figs cols-2" style="grid-template-columns:1.552fr 0.698fr">
+      <figure class="pp-fig"><a href="images/input-resistance-selector/pcb-3d.jpg" target="_blank" rel="noopener"><img src="images/input-resistance-selector/pcb-3d.jpg" alt="3D render of the selector board." width="1032" height="665"></a><figcaption>3D render of the selector board.</figcaption></figure>
+      <figure class="pp-fig"><a href="images/input-resistance-selector/pcb-3d-back.jpg" target="_blank" rel="noopener"><img src="images/input-resistance-selector/pcb-3d-back.jpg" alt="Board dimensions and connector placement." width="461" height="660" loading="lazy"></a><figcaption>Board dimensions and connector placement.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Design and schematic</h2>
+    <ul>
+      <li>Two DIP switches choose between discrete input bias voltages.</li>
+      <li>Electrical and mechanical connections to the other stages.</li>
+      <li>Isolates the thermal noise of resistors that carry no current.</li>
+      <li>An RC rectifier stage suppresses low-frequency components in data acquisition.</li>
+    </ul>
+    <div class="pp-figs cols-1 narrow small">
+      <figure class="pp-fig"><a href="images/input-resistance-selector/schematic.png" target="_blank" rel="noopener"><img src="images/input-resistance-selector/schematic.png" alt="Schematic." width="676" height="837" loading="lazy"></a><figcaption>Schematic.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>Circuit board design</h2>
+    <ul>
+      <li>Short trace lengths reduce parasitic capacitance and inductance.</li>
+      <li>A ground plane provides a low-impedance return path for the signal from the MTJ array.</li>
+      <li>Components and dimensions are clearly marked for easy assembly and use.</li>
+    </ul>
+    <div class="pp-figs cols-1 narrow small">
+      <figure class="pp-fig"><a href="images/input-resistance-selector/board-layout.png" target="_blank" rel="noopener"><img src="images/input-resistance-selector/board-layout.png" alt="Circuit board layout." width="427" height="638" loading="lazy"></a><figcaption>Circuit board layout.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-block">
+    <h2>PCB assembly</h2>
+    <ul>
+      <li>The DIP switches are accessible without removing the top-layer board.</li>
+      <li>I designed a 3D-printed mount that supports the PCBs so the top layer can be easily swapped between measurements.</li>
+    </ul>
+    <div class="pp-figs cols-1 narrow">
+      <figure class="pp-fig"><a href="images/input-resistance-selector/pcb-assembly.png" target="_blank" rel="noopener"><img src="images/input-resistance-selector/pcb-assembly.png" alt="Exploded view of the stack: MTJ board, selector board, DAQ and voltage supply board, and 3D-printed mount." width="980" height="1310" loading="lazy"></a><figcaption>Exploded view of the stack: MTJ board, selector board, DAQ and voltage supply board, and 3D-printed mount.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="pp-pager">
+    <a class="pp-prev" href="mass-launcher.html">&larr; Mass Launcher</a>
+    <a class="pp-all" href="../index.html#projects">All Projects</a>
+    <a class="pp-next" href="measurement-user-interface.html">Measurement User Interface &rarr;</a>
+  </div>
+</main>
+
+</body>
+</html>
